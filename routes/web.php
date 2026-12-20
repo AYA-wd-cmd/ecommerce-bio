@@ -24,7 +24,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/commander', [CommandeController::class, 'checkout'])->name('commandes.checkout');
     Route::post('/commander', [CommandeController::class, 'store'])->name('commandes.store');
+
+    Route::get('/commande/{commande}/paiement-carte', [CommandeController::class, 'paiementCarte'])->name('commandes.carte');
+    Route::post('/commande/{commande}/paiement-carte', [CommandeController::class, 'payerCarte'])->name('commandes.carte.payer');
+    Route::get('/commande/{commande}/virement', [CommandeController::class, 'virement'])->name('commandes.virement');
     Route::get('/commande/confirmation/{commande}', [CommandeController::class, 'confirmation'])->name('commandes.confirmation');
+
     Route::get('/mes-commandes', [CommandeController::class, 'index'])->name('commandes.index');
     Route::get('/mes-commandes/{commande}', [CommandeController::class, 'show'])->name('commandes.show');
 

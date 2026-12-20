@@ -9,6 +9,13 @@
             <span class="badge bg-info text-dark">Livraison : {{ $c->livraison->statut ?? '-' }}</span>
             <span class="badge bg-warning text-dark">Paiement : {{ $c->paiement->statut ?? '-' }}</span></div>
         <div class="text-end"><div class="prix">{{ number_format($c->montant_total, 2) }} DH</div>
+            @if($c->statut === 'en attente de paiement' && $c->paiement)
+                @if($c->paiement->mode_paiement === 'virement')
+                    <a href="{{ route('commandes.virement', $c) }}" class="btn btn-sm btn-bio">Voir le RIB</a>
+                @else
+                    <a href="{{ route('commandes.carte', $c) }}" class="btn btn-sm btn-bio">Payer</a>
+                @endif
+            @endif
             <a href="{{ route('commandes.show', $c) }}" class="btn btn-sm btn-outline-success">Détails</a></div>
     </div>
 @empty <p class="text-muted">Aucune commande pour le moment.</p> @endforelse
