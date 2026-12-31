@@ -3,14 +3,19 @@ pipeline {
     stages {
         stage('Installation') {
             steps {
-                sh 'composer install --no-interaction --prefer-dist'
-                sh 'cp .env.example .env'
-                sh 'php artisan key:generate'
+                script {
+                    def run = { cmd -> if (isUnix()) { sh cmd } else { bat cmd } }
+                    run 'composer install --no-interaction --prefer-dist'
+                    writeFile file: '.env', text: readFile('.env.example')
+                    run 'php artisan key:generate'
+                }
             }
         }
         stage('Tests') {
             steps {
-                sh 'php artisan test'
+                script {
+                    if (isUnix()) { sh 'php artisan test' } else { bat 'php artisan test' }
+                }
             }
         }
     }
