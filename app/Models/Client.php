@@ -2,9 +2,12 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 class Client extends Authenticatable
 {
+    use HasApiTokens;
+
     protected $table = 'clients';
     protected $primaryKey = 'id_client';
     protected $guarded = [];
