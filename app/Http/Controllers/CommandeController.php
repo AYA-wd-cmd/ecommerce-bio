@@ -63,6 +63,7 @@ class CommandeController extends Controller
         DB::transaction(function () use ($r, $panier, $livraisonDirecte, &$commande) {
             $total = 0;
             foreach ($panier->details as $d) {
+                $d->setRelation('produit', \App\Models\Produit::lockForUpdate()->find($d->id_produit));
                 if ($d->quantite > $d->produit->stock) {
                     throw ValidationException::withMessages(['stock' => "Stock insuffisant pour {$d->produit->nom_produit}."]);
                 }
