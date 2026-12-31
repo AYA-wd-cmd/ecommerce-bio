@@ -8,7 +8,8 @@ Application web de vente de produits bio de la ferme.
 - Panier et commandes
 - Paiement simulé (carte, virement, livraison)
 - Avis clients
-- API REST de consultation des produits
+- API REST des produits (consultation, ajout, modification, suppression)
+- Page administrateur `/admin` (commandes, livraisons, fermes, produits)
 
 ## Technologies
 PHP, Laravel, MySQL, Bootstrap, JavaScript, Git, Jenkins
@@ -20,3 +21,6 @@ PHP, Laravel, MySQL, Bootstrap, JavaScript, Git, Jenkins
 4. Créer la base `ecommerce_bio`
 5. `php artisan migrate --seed`
 6. `php artisan serve`
+
+## Administrateur
+Créer un compte sur le site, puis mettre son email dans `ADMIN_EMAIL` du fichier `.env`.
