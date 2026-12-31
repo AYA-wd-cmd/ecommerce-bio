@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{AuthController, AvisController, CommandeController, PanierController, ProduitController};
+use App\Http\Controllers\{AdminController, AuthController, AvisController, CommandeController, PanierController, ProduitController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProduitController::class, 'accueil'])->name('accueil');
@@ -34,4 +34,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/mes-commandes/{commande}', [CommandeController::class, 'show'])->name('commandes.show');
 
     Route::post('/produits/{produit}/avis', [AvisController::class, 'store'])->name('avis.store');
+});
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::patch('/commandes/{commande}', [AdminController::class, 'commande'])->name('commandes');
+    Route::post('/fermes', [AdminController::class, 'ajouterFerme'])->name('fermes.ajouter');
+    Route::put('/fermes/{ferme}', [AdminController::class, 'modifierFerme'])->name('fermes.modifier');
+    Route::delete('/fermes/{ferme}', [AdminController::class, 'supprimerFerme'])->name('fermes.supprimer');
+    Route::patch('/produits/{produit}', [AdminController::class, 'produit'])->name('produits');
 });
